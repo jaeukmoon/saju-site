@@ -98,9 +98,8 @@ Promise.all([
       aiHtml = '<div class="card" style="color:var(--dim);font-size:12.5px">오늘의 종합 해석은 아직 작성되지 않았습니다. Claude 세션이 열리면 자동으로 보강됩니다.</div>';
     }
     document.getElementById('app').innerHTML = stale +
-      '<div class="card"><div class="greet"><span class="hl">'+d.name+'</span>님의 '+d.date+' 운세</div>'+
-      '<div class="greet-sub">명식 '+d.saju.year+' '+d.saju.month+' '+d.saju.day+(d.saju.hour?' '+d.saju.hour:'')+
-      ' · 오늘 일진 '+d.todayPillar+' ('+d.tenGod+(d.branchRel?'·'+d.branchRel:'')+')</div></div>'+
+      '<div class="card"><div class="greet"><span class="hl">'+d.date+'</span> 오늘의 운세</div>'+
+      '<div class="greet-sub">오늘 일진 '+d.todayPillar+' ('+d.tenGod+(d.branchRel?'·'+d.branchRel:'')+')</div></div>'+
       aiHtml+
       '<div class="card"><h2>오늘의 운세 <small>'+d.generated_kst+' KST 생성</small></h2>'+
       '<div class="hero"><div class="donut" style="--p:'+d.tot+'"><b>'+d.tot+'<small>총운</small></b></div>'+

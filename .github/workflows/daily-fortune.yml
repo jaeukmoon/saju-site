@@ -18,7 +18,6 @@ jobs:
           node-version: '20'
       - name: Generate today's fortune
         env:
-          SAJU_NAME: ${{ secrets.SAJU_NAME }}
           SAJU_BIRTH: ${{ secrets.SAJU_BIRTH }}
           SAJU_GENDER: ${{ secrets.SAJU_GENDER }}
           SAJU_BTIME: ${{ secrets.SAJU_BTIME }}

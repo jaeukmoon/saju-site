@@ -3,10 +3,9 @@
  * Birth data comes from env (repo secrets) so it is never committed:
  *   SAJU_BIRTH  = YYYY-MM-DD   (required)
  *   SAJU_GENDER = M | F        (default M)
- *   SAJU_NAME   = display name (default '나')
  *   SAJU_BTIME  = HH:MM        (optional; omit if birth time unknown)
- * Output: data/daily.json (+ data/history/YYYY-MM-DD.json). The JSON contains the
- * chart pillars and fortune text, not the raw birth date. */
+ * Output: data/daily.json (+ data/history/YYYY-MM-DD.json). The JSON contains
+ * only the fortune text: no name, no birth pillars, no birth date. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -19,7 +18,6 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(birth)) {
   process.exit(1);
 }
 const gender = (process.env.SAJU_GENDER || 'M').trim().toUpperCase() === 'F' ? 'F' : 'M';
-const name = (process.env.SAJU_NAME || '나').trim();
 const btime = (process.env.SAJU_BTIME || '').trim();
 
 const [y, mo, d] = birth.split('-').map(Number);
@@ -42,14 +40,8 @@ const dateStr = `${t.y}-${pad(t.mo)}-${pad(t.d)}`;
 const out = {
   date: dateStr,
   generated_kst: `${dateStr} ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}`,
-  name,
-  ilgan: S.STEMS[res.day.stem] + S.ELEMS[S.STEM_ELEM[res.day.stem]],
-  saju: {
-    year: pill(res.year) + '(' + pillH(res.year) + ')',
-    month: pill(res.month) + '(' + pillH(res.month) + ')',
-    day: pill(res.day) + '(' + pillH(res.day) + ')',
-    hour: res.hour ? pill(res.hour) + '(' + pillH(res.hour) + ')' : null
-  },
+  // The owner's name and four birth pillars are never written: this file and the
+  // Actions log are public, and the pillars narrow the birth date and hour.
   todayPillar: pill(df.tp.day) + '(' + pillH(df.tp.day) + ')',
   tenGod: df.tg,
   branchRel: df.rel,
@@ -67,6 +59,4 @@ fs.mkdirSync(histDir, { recursive: true });
 fs.writeFileSync(path.join(dataDir, 'daily.json'), JSON.stringify(out, null, 2) + '\n');
 fs.writeFileSync(path.join(histDir, dateStr + '.json'), JSON.stringify(out, null, 2) + '\n');
 
-console.log(`[daily] ${dateStr} ${name} | 명식 ${pill(res.year)}년 ${pill(res.month)}월 ${pill(res.day)}일` +
-  (res.hour ? ` ${pill(res.hour)}시` : ' (시간모름)') +
-  ` | 오늘 ${pill(df.tp.day)}일 → ${df.tg}${df.rel ? '·' + df.rel : ''} | 총운 ${df.tot}`);
+console.log(`[daily] ${dateStr} | 오늘 ${pill(df.tp.day)}일 | 총운 ${df.tot}`);
